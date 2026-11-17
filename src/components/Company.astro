@@ -1,14 +1,7 @@
 ---
 import H3 from "./typography/H3.astro";
 import { getDurationTillNow, getDuration } from "../utils/date";
-
-export type Company = {
-  name: string;
-  position: string;
-  location: string;
-  startDate: Date;
-  endDate?: Date;
-};
+import type { Company } from "../types/company";
 
 interface Props {
   company: Company;
@@ -25,9 +18,8 @@ const duration = endDate
 ---
 
 <div class="flex">
-  {sequenceNumber}.
-  <div class="ml-2 mb-3">
-    <H3>{name}</H3>
+  <div class="mb-3">
+    <H3 class:list={"underline"}>{sequenceNumber}. {name}</H3>
     <ul>
       <li>Duration: {duration} {!endDate && " (Present)"}</li>
       <li>Position: {position}</li>

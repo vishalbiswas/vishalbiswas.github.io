@@ -1,20 +1,5 @@
 ---
-type Emphasis = [start: number, end: number];
-
-export type Responsibility = {
-  text: string;
-  emphasis?: Emphasis[];
-};
-
-enum TextStyle {
-  NORMAL,
-  EMPHASIZED,
-}
-
-type Part = {
-  text: string;
-  style?: TextStyle;
-};
+import { TextStyle, type Part, type Responsibility } from '../types/responsibility';
 
 interface Props {
   responsibility: Responsibility;

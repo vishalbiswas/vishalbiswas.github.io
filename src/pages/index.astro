@@ -4,12 +4,11 @@ import Section from "../components/ui/Section.astro";
 import H2 from "../components/typography/H2.astro";
 import Banner from "../components/Banner.astro";
 import Summary from "../components/Summary.astro";
-import Skills from "../components/Skills.astro";
 import Experience from "../components/Experience.astro";
 import Education from "../components/Education.astro";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import { skills } from "../content/skills";
+import { summary } from "../content/summary";
 ---
 
 <Layout>
@@ -17,13 +16,13 @@ import Education from "../components/Education.astro";
 	<hr />
 	<main>
 		<div class="grid gap-x-4 lg:grid-cols-2">
-			<Section class:list={'print:hidden'}>
+			<Section>
 				<H2>Summary</H2>
-				<Summary />
+				<Summary items={summary} />
 			</Section>
 			<Section>
 				<H2>Skills</H2>
-				<Skills />
+				<Summary items={skills} />
 			</Section>
 		</div>
 		<Section>

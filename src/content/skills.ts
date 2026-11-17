@@ -1,5 +1,6 @@
----
-const skills = [
+import type {Summary} from "../types/summary";
+
+export const skills: Summary[] = [
   {
     label: "Databases",
     description: "DynamoDB, PostgreSQL, MongoDB, MySQL",
@@ -35,17 +36,3 @@ const skills = [
   //     "Heavy Equipment, Marketing, Mutual Funds, Education, Social Networking",
   // },
 ];
----
-<table class="border border-black rounded-2xl">
-  <tbody>
-    {
-      skills.map((row) => (
-        <tr>
-          <th class="border border-black px-2 py-1 text-left">{row.label}</th>
-          <td class="border border-black px-2 py-1">{row.description}</td>
-        </tr>
-      ))
-    }
-    <tr> </tr>
-  </tbody>
-</table>
