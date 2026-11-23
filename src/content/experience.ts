@@ -11,42 +11,6 @@ export const experiences: Experience[] = [
     projects: [
       {
         clientName: "Compact Construction Equipment",
-        responsibilities: [
-          {
-            text: "Non-blocking incremental migration of critical production apps from Vue 2 to Vue 3",
-            emphasis: [[0, 34]],
-          },
-          {
-            text: "Own complete pipeline of highly distributed projects ensuring smooth functioning from architecture right down to feature level",
-            emphasis: [[25, 52]],
-          },
-          {
-            text: "Operations support for business-critical issues on landing pages and service products",
-            emphasis: [[23, 40]],
-          },
-          // {
-          //   text: "Maintenance of ongoing projects, remediation of security issues, interfacing with external representatives for certain integrations",
-          // },
-          {
-            text: "Release management for owned projects as a Version Lead",
-            emphasis: [[0, 18]],
-          },
-          // {
-          //   text: "Automated sync of service documents to S3 improving security by enforcing OAuth access policy",
-          // },
-          {
-            text: "Reverse engineer & override built-in functionality of Magnolia CMS",
-          },
-          {
-            text: "Slimmed down cloud footprint by identifying and strategically reducing architectural debt which resulted in slightly lower operating costs & points of failure",
-          },
-          {
-            text: "Set up CloudWatch Alarms & Synthetic Canaries to improve reaction delays to any production level incidents",
-          },
-          // {
-          //   text: "Prompt incident addressal for issues coming in from customers",
-          // },
-        ],
         skills: [
           "AWS",
           "Lambda",
@@ -58,11 +22,64 @@ export const experiences: Experience[] = [
           "Node",
           "Core Java",
           "DynamoDB",
-          "Okta",
+          "DevOps",
+        ],
+        responsibilities: [
+          {
+            text: "Fully Cloud-first serverless distributed apps utilizing AWS CloudFormation and SAM for IaaS, Lambda and API Gateway for APIs, Kubernetes and Docker for containerization"
+          },
+          {
+            text: "Own complete pipeline of highly distributed apps running on AWS Lambda and EKS and deployed using GitHub Actions and Helm",
+            emphasis: [[25, 52]],
+          },
+          {
+            text: "Non-blocking incremental migration of critical production apps from Vue 2 to Vue 3",
+            emphasis: [[0, 34]],
+          },
+          {
+            text: "Integrate with multiple OAuth2 providers like Okta and SmartEquip for role based access management",
+            emphasis: [[23, 40]],
+          },
+          // {
+          //   text: "Maintenance of ongoing projects, remediation of security issues, interfacing with external representatives for certain integrations",
+          // },
+          {
+            text: "Undertook periodic content refreshes of lower environments by cloning production datastores and masking secure info in AWS Aurora, DynamoDB, OpenSearch and S3",
+            emphasis: [[119, 158]],
+          },
+          // {
+          //   text: "Automated sync of service documents to S3 improving security by enforcing OAuth access policy",
+          // },
+          {
+            text: "Augment and extend Java-based Magnolia CMS to add business specific functionalities like auto-translation, custom authenticators, SPA support for Nuxt",
+            emphasis: [[19, 42]]
+          },
+          {
+            text: "Leveraged AI tools like Claude Code and AWS Kiro to increase development velocity and reduce review overhead",
+            emphasis: [[24, 48]]
+          },
+          {
+            text: "Rolled out optimized caching strategies across AWS CloudFront, ElastiCache managed by Step Functions with DynamoDB and PostgreSQL as backing stores",
+            emphasis: [[47, 129]]
+          },
+          {
+            text: "Set up CloudWatch Alarms & Synthetic Canaries to improve reaction delays to any production level incidents",
+            emphasis: [[7, 45]]
+          },
+          {
+            text: "Security hardening of deployed resources through AWS Inspector and Security Hub",
+            emphasis: [[49, 79]]
+          },
+          // {
+          //   text: "Prompt incident addressal for issues coming in from customers",
+          // },
+          // {
+          //   text: "Aided new hires to get up to speed with the domain knowledge and architectural practices"
+          // }
         ],
       },
     ],
-    breakAfter: true
+    breakAfter: false
   },
   {
     company: {
@@ -75,13 +92,25 @@ export const experiences: Experience[] = [
     projects: [
       {
         clientName: "Geofactor",
+        skills: [
+          "Vue",
+          "React",
+          "Next.js",
+          "Node",
+          "S3",
+          "EC2",
+          "SES",
+          "Laravel",
+          "Wordpress",
+          "MySQL",
+        ],
         responsibilities: [
           {
             text: "Up to 600K Data Points visualized on a map with instant demographic filtering.",
             emphasis: [[6, 22]],
           },
           {
-            text: "Migrated UI + Functionality from Vue to React.",
+            text: "Migrated UI + Functionality from Vue to React (Next.js).",
           },
           {
             text: "Stateless NodeJS microservice to isolate interaction with 3rd-party service providers.",
@@ -98,18 +127,6 @@ export const experiences: Experience[] = [
             text: "Boosted PageSpeed using Wordpress for reusable landing page templates.",
             emphasis: [[0, 17]],
           },
-        ],
-        skills: [
-          "Vue",
-          "React",
-          "Next.js",
-          "Node",
-          "S3",
-          "EC2",
-          "SES",
-          "Laravel",
-          "Wordpress",
-          "MySQL",
         ],
       },
       {

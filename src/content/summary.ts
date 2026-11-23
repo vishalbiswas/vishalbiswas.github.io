@@ -4,7 +4,7 @@ export const summary: Summary[] = [
   {
     label: "Well-established",
     description:
-      "8+ years of experience in Software Development with 6 years as a full-stack developer",
+      "8+ years of experience in Software Development with 6 years in full-stack",
   },
   // {
   //   label: "Varied Experience",
@@ -16,11 +16,11 @@ export const summary: Summary[] = [
     description:
       "Comprehensive cloud experience on AWS to design ideal solution for complex scenarios",
   },
-  // {
-  //   label: "Cross Industry",
-  //   description:
-  //     "Extensive functional knowledge across diverse domains including Equipment, Mar-tech, Education, Social Networking, and Mutual Funds, ensuring versatile and adaptable solutions",
-  // },
+  {
+    label: "Cross Industry",
+    description:
+      "Extensive functional knowledge across diverse domains including Equipment, Mar-tech, Education, Social Networking, and Mutual Funds, ensuring versatile and adaptable solutions",
+  },
   {
     label: "Full-stack Package",
     description:
