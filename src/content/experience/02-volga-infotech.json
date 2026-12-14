@@ -1,0 +1,122 @@
+{
+  "company": {
+    "name": "Volga Infotech Pvt Ltd",
+    "position": "Full-stack Developer",
+    "location": "Mumbai",
+    "startDate": "2018-07-27T00:00:00.000Z",
+    "endDate": "2024-07-16T00:00:00.000Z"
+  },
+  "projects": [
+    {
+      "clientName": "Geofactor",
+      "skills": [
+        "Vue",
+        "React",
+        "Next.js",
+        "Node",
+        "S3",
+        "EC2",
+        "SES",
+        "Laravel",
+        "WordPress",
+        "MySQL"
+      ],
+      "responsibilities": [
+        {
+          "text": "Visualized up to 600K data points on a map with instant demographic filtering.",
+          "emphasis": [[17, 33]]
+        },
+        {
+          "text": "Migrated UI and functionality from Vue to React (Next.js)."
+        },
+        {
+          "text": "Built a stateless Node.js microservice to isolate interactions with third-party providers."
+        },
+        {
+          "text": "Implemented OAuth2 SSO as an identity provider for white-labeling.",
+          "emphasis": [[12, 22]]
+        },
+        {
+          "text": "Built a diverse campaign management flow including predictive modelling, digital ads, and postcards."
+        },
+        {
+          "text": "Boosted PageSpeed using WordPress for reusable landing page templates.",
+          "emphasis": [[8, 17]]
+        }
+      ]
+    },
+    {
+      "clientName": "Custom Solution: Print Optimizer",
+      "responsibilities": [
+        {
+          "text": "Processed 100k letter PDFs daily, using OCR to read addresses and overlay barcodes."
+        },
+        {
+          "text": "Ran 1,000+ parallel execution units of print sub-processes with MongoDB as master store.",
+          "emphasis": [[4, 10]]
+        },
+        {
+          "text": "Maintained strict SLA adherence with incident postmortems on Atlassian Confluence and resolution support.",
+          "emphasis": [[61, 81]]
+        }
+      ],
+      "skills": ["Node", "AWS Lambda", "MongoDB", "RabbitMQ"]
+    },
+    {
+      "clientName": "EDDMStore",
+      "responsibilities": [
+        {
+          "text": "Built a Canva-like design studio with personalized content for each recipient."
+        },
+        {
+          "text": "Built a Node.js microservice serving 200K+ EDDM routes with optimal MongoDB caching.",
+          "emphasis": [[37, 54]]
+        },
+        {
+          "text": "Built a Node.js design-to-PDF automation microservice using Puppeteer."
+        },
+        {
+          "text": "Built a Flask microservice transforming user-customized designs into print-ready formats for 10k+ recipients."
+        }
+      ],
+      "skills": ["Node", "MongoDB", "Flask", "HTML5 Canvas", "WordPress"]
+    },
+    {
+      "clientName": "Talking Rhino",
+      "responsibilities": [
+        {
+          "text": "Designed a story/learning app for Amazon Alexa and Google Home using Node.js and AWS Lambda."
+        },
+        {
+          "text": "Devised an advanced recognition algorithm to assess the child's pronunciation accuracy.",
+          "emphasis": [[20, 41]]
+        },
+        {
+          "text": "Integrated Firebase to send targeted marketing and bulk scheduled notifications on Android and iOS."
+        }
+      ],
+      "skills": ["Kotlin", "Android", "Core Java", "Gradle", "Angular", "Laravel Lumen"]
+    },
+    {
+      "clientName": "White-Labelled Investment Platform",
+      "responsibilities": [
+        {
+          "text": "Goal-based investment app white-labelled by 5+ globally renowned banks.",
+          "emphasis": [[44, 70]]
+        },
+        {
+          "text": "Implemented online camera e-KYC using AWS Rekognition confidence scores.",
+          "emphasis": [[38, 53]]
+        },
+        {
+          "text": "Modularized a monolithic app into compartments for role- and white-label-based activations."
+        },
+        {
+          "text": "Created a Progressive Web App (PWA) with Angular Material for a native-like app experience.",
+          "emphasis": [[10, 35]]
+        }
+      ],
+      "skills": ["Angular", "Node", "PM2", "NativeScript", "PWA", "iOS", "Android"]
+    }
+  ]
+}

@@ -9,17 +9,17 @@ const { text, emphasis }: Responsibility = Astro.props.responsibility;
 
 let parts: Part[];
 if (emphasis?.length) {
-  emphasis.sort((a, b) => a[0] - b[0]);
-  parts = emphasis.flatMap((em, i) => [
+  const sorted = [...emphasis].sort((a, b) => a[0] - b[0]);
+  parts = sorted.flatMap((em, i) => [
     {
-      text: text.substring(emphasis[i - 1]?.[1] || 0, em[0]),
+      text: text.substring(sorted[i - 1]?.[1] || 0, em[0]),
       style: TextStyle.NORMAL,
     },
     { text: text.substring(em[0], em[1]), style: TextStyle.EMPHASIZED },
   ]);
 
   parts.push({
-    text: text.substring(emphasis[emphasis.length - 1][1]),
+    text: text.substring(sorted[sorted.length - 1][1]),
     style: TextStyle.NORMAL,
   });
 
@@ -29,15 +29,13 @@ if (emphasis?.length) {
 }
 ---
 
-{
-  parts.map((part) =>
-    part.style === TextStyle.EMPHASIZED ? (
-      <span class="font-bold emphasis text-blue-800">{part.text}</span>
-    ) : (
-      part.text
-    ),
-  )
-}
+{parts.map((part) =>
+  part.style === TextStyle.EMPHASIZED ? (
+    <span class="font-bold emphasis text-blue-800">{part.text}</span>
+  ) : (
+    part.text
+  ),
+)}
 <!-- <style>
   .emphasis {
     background: linear-gradient(to bottom, green, blue);

@@ -2,18 +2,16 @@
 import type { Summary } from '../types/summary';
 
 interface Props {
-  items: Summary[]
+  items: Summary[];
 }
 
-const {items} = Astro.props;
+const { items } = Astro.props;
 ---
 
 <ul>
-  {
-    items.map((li) => (
-      <li class="list-disc list-inside">
-        <em class="not-italic font-bold">{li.label}:</em> {li.description}
-      </li>
-    ))
-  }
+  {items.map((li) => (
+    <li class="list-disc list-inside">
+      <em class="not-italic font-bold">{li.label}:</em> {li.description}
+    </li>
+  ))}
 </ul>

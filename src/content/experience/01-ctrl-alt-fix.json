@@ -1,0 +1,68 @@
+{
+  "company": {
+    "name": "CtrlAltFIX Solutions Pvt Ltd",
+    "position": "Senior Software Engineer",
+    "location": "Remote (Mumbai)",
+    "startDate": "2024-08-20T00:00:00.000Z"
+  },
+  "breakAfter": true,
+  "projects": [
+    {
+      "clientName": "Compact Construction Equipment",
+      "skills": [
+        "AWS",
+        "Lambda",
+        "EKS",
+        "ElastiCache",
+        "API Gateway",
+        "CloudFormation",
+        "Vue",
+        "Node",
+        "Core Java",
+        "DynamoDB",
+        "DevOps"
+      ],
+      "responsibilities": [
+        {
+          "text": "Build cloud-first serverless applications with AWS CloudFormation, SAM, Lambda, and API Gateway, containerized with Kubernetes and Docker"
+        },
+        {
+          "text": "Own the complete delivery pipeline of distributed apps on AWS Lambda and EKS, deployed with GitHub Actions and Helm",
+          "emphasis": [[58, 76]]
+        },
+        {
+          "text": "Migrate critical production apps from Vue 2 to Vue 3 in non-blocking incremental steps",
+          "emphasis": [[38, 52]]
+        },
+        {
+          "text": "Integrate OAuth2 providers like Okta and SmartEquip for role-based access management",
+          "emphasis": [[10, 16]]
+        },
+        {
+          "text": "Refresh lower environments periodically by cloning production datastores and masking secure info in AWS Aurora, DynamoDB, OpenSearch, and S3",
+          "emphasis": [[100, 140]]
+        },
+        {
+          "text": "Augment and extend the Java-based Magnolia CMS with auto-translation, custom authenticators, and SPA support for Nuxt",
+          "emphasis": [[34, 46]]
+        },
+        {
+          "text": "Leverage AI tools like Claude Code and AWS Kiro to increase development velocity and reduce review overhead",
+          "emphasis": [[23, 47]]
+        },
+        {
+          "text": "Roll out optimized caching strategies across CloudFront and ElastiCache, managed by Step Functions with DynamoDB and PostgreSQL backing stores",
+          "emphasis": [[45, 71]]
+        },
+        {
+          "text": "Set up CloudWatch Alarms and Synthetics Canaries to reduce time-to-detection for production incidents",
+          "emphasis": [[7, 48]]
+        },
+        {
+          "text": "Harden deployed resources with AWS Inspector and Security Hub",
+          "emphasis": [[31, 61]]
+        }
+      ]
+    }
+  ]
+}

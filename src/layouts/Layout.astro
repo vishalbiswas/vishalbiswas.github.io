@@ -1,44 +1,131 @@
 ---
-import { Font, getImage } from "astro:assets";
-import profilePic from "../assets/profile_pic.jpg";
-import '../styles/global.css'
+import { Font, getImage } from 'astro:assets';
+import profilePic from '../assets/profile_pic.jpg';
+import { contact } from '../data/contact';
+import '../styles/global.css';
 
 const optimizedPic = await getImage({ src: profilePic });
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogImage?: string;
+}
+
+const {
+  title = 'Vishal Biswas',
+  description = 'Senior Software Engineer with 8+ years of experience building full stack applications',
+  ogImage = optimizedPic.src,
+} = Astro.props;
+
+const siteUrl = Astro.site ?? new URL('https://vishalbiswas.github.io');
+const absoluteUrl = (url: string) => new URL(url, siteUrl).href;
+const absoluteOgImage = ogImage.startsWith('http') ? ogImage : absoluteUrl(ogImage);
+
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Vishal Biswas',
+  jobTitle: 'Senior Software Engineer',
+  url: absoluteUrl('/'),
+  image: absoluteUrl(optimizedPic.src),
+  sameAs: [contact.linkedin.href, contact.github.href],
+};
 ---
+
 <!doctype html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<meta name="description" content="Vishal Biswas, Senior Software Engineer" />
-		<meta name="og:title" content="Vishal Biswas" />
-		<meta name="og:image" content={optimizedPic.src} />
-		<meta name="og:description" content="Senior Software Engineer with 8+ years of experience building full stack applications" />
-		<title>Vishal Biswas</title>
-		<Font cssVariable="--font-aleo" preload />
-	</head>
-	<body class="font-serif">
-		<div class="container mx-auto p-3">
-			<slot />
-		</div>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={absoluteUrl('/')} />
+    <meta property="og:title" content={title} />
+    <meta property="og:image" content={absoluteOgImage} />
+    <meta property="og:description" content={description} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:image" content={absoluteOgImage} />
+    <meta name="twitter:description" content={description} />
+    <script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
+    <title>{title}</title>
+    <Font cssVariable="--font-aleo" preload />
+  </head>
+  <body class="font-serif">
+    <div class="container mx-auto p-3 print:max-w-none">
+      <slot />
+    </div>
+  </body>
 </html>
 
 <style is:global>
-	html,
-	body {
-		/* margin: 0; */
-		width: 100%;
-		height: 100%;
-	}
+  html,
+  body {
+    width: 100%;
+    height: 100%;
+  }
 
-	@media print {
-		@page {
-			size: A4;
-			margin: .1in;
-		}
-	}
+  @media print {
+    @page {
+      size: A4;
+      margin: 0.1in;
+    }
+
+    /* Web fonts embed as Type 3 in printed PDFs, which some ATS
+       parsers fail to read. Use a system sans for print so the
+       generated PDF embeds standard CID TrueType fonts.
+       Liberation Sans is metric-compatible with Arial.
+       !important because the font utility class sits on <body>. */
+    body {
+      font-family: 'Liberation Sans', Arial, Helvetica, sans-serif !important;
+    }
+
+    /* Tighten vertical rhythm for print to keep the resume compact.
+       Scaling the root font-size shrinks every rem-based utility. */
+    html {
+      font-size: 14px;
+    }
+
+    header,
+    section {
+      margin-bottom: 0.5rem !important;
+    }
+
+    h1 {
+      margin-bottom: 0.25rem !important;
+    }
+
+    h2 {
+      margin-bottom: 0.5rem !important;
+    }
+
+    h3 {
+      margin-bottom: 0.25rem !important;
+    }
+
+    ul {
+      margin-bottom: 0 !important;
+    }
+
+    /* Keep headings with the content they introduce and avoid
+       splitting list items / skill chips across printed pages. */
+    h1,
+    h2,
+    h3 {
+      break-after: avoid;
+    }
+
+    li {
+      break-inside: avoid;
+    }
+
+    /* Bold tech phrases should print black, not blue, for clean
+       grayscale output. */
+    .emphasis {
+      color: #000 !important;
+    }
+  }
 </style>

@@ -28,3 +28,14 @@ export function getDuration(d1: Date, d2: Date) {
 export function getDurationTillNow(startDate: Date) {
   return getDuration(startDate, new Date());
 }
+
+const monthYearFormatter = new Intl.DateTimeFormat('en-IN', {
+  month: 'short',
+  year: 'numeric',
+});
+
+export function formatPeriod(startDate: Date, endDate?: Date) {
+  const start = monthYearFormatter.format(startDate);
+  const end = endDate ? monthYearFormatter.format(endDate) : 'Present';
+  return `${start} - ${end}`;
+}

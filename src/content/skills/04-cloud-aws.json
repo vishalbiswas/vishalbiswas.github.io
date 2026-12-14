@@ -1,0 +1,4 @@
+{
+  "label": "Cloud (AWS)",
+  "description": "Lambda, CloudFormation, API Gateway, CloudFront, SQS, EKS, RDS, EventBridge, SES, EC2, Step Functions, Route 53, S3, OpenSearch, ElastiCache"
+}

@@ -1,41 +1,59 @@
 ---
-import ListItemWithIcon from "./ListItemWithIcon.astro";
-import { library, icon } from "@fortawesome/fontawesome-svg-core";
-import { faPhone, faInbox } from "@fortawesome/free-solid-svg-icons";
-import { faLinkedin } from "@fortawesome/free-brands-svg-icons";
-import { faGithub } from "@fortawesome/free-brands-svg-icons";
+import ListItemWithIcon from './ListItemWithIcon.astro';
+import { library, icon } from '@fortawesome/fontawesome-svg-core';
+import { faPhone, faInbox, faGlobe } from '@fortawesome/free-solid-svg-icons';
+import { faLinkedin } from '@fortawesome/free-brands-svg-icons';
+import { faGithub } from '@fortawesome/free-brands-svg-icons';
+import { contact } from '../data/contact';
 
-library.add(faPhone, faInbox, faLinkedin, faGithub);
-const githubIcon = icon({ prefix: "fab", iconName: "github" });
-const linkedinIcon = icon({ prefix: "fab", iconName: "linkedin" });
-const inboxIcon = icon({ prefix: "fas", iconName: "inbox" });
-const phoneIcon = icon({ prefix: "fas", iconName: "phone" });
+library.add(faPhone, faInbox, faGlobe, faLinkedin, faGithub);
+const githubIcon = icon({ prefix: 'fab', iconName: 'github' });
+const linkedinIcon = icon({ prefix: 'fab', iconName: 'linkedin' });
+const inboxIcon = icon({ prefix: 'fas', iconName: 'inbox' });
+const phoneIcon = icon({ prefix: 'fas', iconName: 'phone' });
+const globeIcon = icon({ prefix: 'fas', iconName: 'globe' });
 
-const {class: classes} = Astro.props
+const { class: classes } = Astro.props;
 ---
 
-<div class="border border-gray-500 rounded-sm p-3 flex flex-col items-start justify-between" class:list={classes}>
-  <ListItemWithIcon
-    ><a href="tel:+918286668051"
-      ><Fragment set:html={phoneIcon.html} />828 666 8051</a
-    ></ListItemWithIcon
-  >
-  <ListItemWithIcon
-    ><a href="mailto:vshlbiswas@ymail.com"
-      ><Fragment set:html={inboxIcon.html} />vshlbiswas@ymail.com</a
-    ></ListItemWithIcon
-  >
-  <div class="flex">
-    <ListItemWithIcon
-      ><a href="https://www.linkedin.com/in/vishalbiswas" aria-label="LinkedIn page"
-        ><Fragment set:html={linkedinIcon.html} />/vishalbiswas</a
-      ></ListItemWithIcon
-    >
-    <ListItemWithIcon
-      ><a href="https://www.github.com/vishalbiswas" aria-label="GitHub page"
-        ><Fragment set:html={githubIcon.html} />/vishalbiswas</a
-      ></ListItemWithIcon
-    >
+<div
+  class="border border-gray-500 rounded-sm p-3 flex flex-col items-start justify-between print:border-0 print:p-0 print:flex-row print:flex-wrap print:justify-start print:gap-x-5 print:gap-y-1"
+  class:list={classes}
+>
+  <ListItemWithIcon>
+    <a href={contact.phone.href}>
+      <Fragment set:html={phoneIcon.html} />
+      <span class="print:hidden">{contact.phone.display}</span>
+      <span class="hidden print:inline">{contact.phone.printDisplay}</span>
+    </a>
+  </ListItemWithIcon>
+  <ListItemWithIcon>
+    <a href={contact.email.href}>
+      <Fragment set:html={inboxIcon.html} />
+      {contact.email.display}
+    </a>
+  </ListItemWithIcon>
+  <ListItemWithIcon>
+    <a href={contact.website.href} aria-label={contact.website.label}>
+      <Fragment set:html={globeIcon.html} />
+      {contact.website.display}
+    </a>
+  </ListItemWithIcon>
+  <div class="flex print:gap-x-5">
+    <ListItemWithIcon>
+      <a href={contact.linkedin.href} aria-label={contact.linkedin.label}>
+        <Fragment set:html={linkedinIcon.html} />
+        <span class="print:hidden">{contact.linkedin.display}</span>
+        <span class="hidden print:inline">{contact.linkedin.fullDisplay}</span>
+      </a>
+    </ListItemWithIcon>
+    <ListItemWithIcon>
+      <a href={contact.github.href} aria-label={contact.github.label}>
+        <Fragment set:html={githubIcon.html} />
+        <span class="print:hidden">{contact.github.display}</span>
+        <span class="hidden print:inline">{contact.github.fullDisplay}</span>
+      </a>
+    </ListItemWithIcon>
   </div>
 </div>
 <style is:global>

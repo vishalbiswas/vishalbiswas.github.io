@@ -1,29 +1,26 @@
 ---
-import H3 from "./typography/H3.astro";
-import { getDurationTillNow, getDuration } from "../utils/date";
-import type { Company } from "../types/company";
+import H3 from './typography/H3.astro';
+import { formatPeriod } from '../utils/date';
+import type { Company } from '../types/company';
 
 interface Props {
   company: Company;
   sequenceNumber: number;
 }
 
-const { name, position, location, startDate, endDate }: Company =
-  Astro.props.company;
-const sequenceNumber = Astro.props.sequenceNumber;
+const { company, sequenceNumber } = Astro.props;
+const { name, position, location, startDate, endDate }: Company = company;
 
-const duration = endDate
-  ? getDuration(startDate, endDate)
-  : getDurationTillNow(startDate);
+const period = formatPeriod(startDate, endDate);
 ---
 
 <div class="flex">
   <div class="mb-3">
-    <H3 class:list={"underline"}>{sequenceNumber}. {name}</H3>
-    <ul>
-      <li>Duration: {duration} {!endDate && " (Present)"}</li>
-      <li>Position: {position}</li>
-      <li>Location: {location}</li>
-    </ul>
+    <H3 class:list={'underline'}>
+      <span class="print:hidden">{sequenceNumber}.</span> {name}
+    </H3>
+    <p>
+      {position} · {location} · {period}
+    </p>
   </div>
 </div>

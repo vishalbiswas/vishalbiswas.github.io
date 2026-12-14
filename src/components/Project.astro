@@ -1,8 +1,7 @@
 ---
-import H3 from "./typography/H3.astro";
-import H4 from "./typography/H4.astro";
-import ResponsibilityEl from "./Responsibility.astro";
-import type { Project } from "../types/project";
+import H3 from './typography/H3.astro';
+import ResponsibilityEl from './Responsibility.astro';
+import type { Project } from '../types/project';
 
 interface Props {
   sequenceNumber: number;
@@ -11,24 +10,23 @@ interface Props {
 
 const {
   project: { clientName, responsibilities, skills },
-  sequenceNumber,
 }: Props = Astro.props;
-
-// const breakAfter = sequenceNumber === 2 ? 'break-after-page' : ''
 ---
 
 <div class="mb-3">
   <H3>{clientName}</H3>
-  <!-- {skills && skills.length && <ul class="mb-1">{
-    skills.map((s) => <li class="inline-block p-1 leading-none rounded-sm bg-blue-600 text-white text-sm mr-1 last:mr-0">{s}</li>)}</ul>} -->
-  <!-- <H4>Responsibilites:</H4> -->
+  {skills?.length && (
+    <ul class="mb-1 flex flex-wrap gap-1">
+      {skills.map((s) => (
+        <li class="rounded-sm bg-blue-600 px-1.5 py-0.5 text-sm leading-none text-white">{s}</li>
+      ))}
+    </ul>
+  )}
   <ul class="list-disc list-inside">
-    {
-      responsibilities.map((r) => (
-        <li>
-          <ResponsibilityEl responsibility={r} />
-        </li>
-      ))
-    }
+    {responsibilities.map((r) => (
+      <li>
+        <ResponsibilityEl responsibility={r} />
+      </li>
+    ))}
   </ul>
 </div>

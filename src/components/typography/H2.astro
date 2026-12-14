@@ -1,1 +1,7 @@
-<h2 class="uppercase font-bold my-2 first-letter:text-xl"><slot /></h2>
+---
+const { class: className } = Astro.props;
+---
+
+<h2 class:list={['text-2xl font-bold mb-4 uppercase tracking-wide', className]}>
+  <slot />
+</h2>

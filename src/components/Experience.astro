@@ -1,31 +1,21 @@
 ---
-import CompanyEl from "./Company.astro";
-import ProjectEl from "./Project.astro";
-import H3 from "./typography/H3.astro";
-import {experiences} from "../content/experience";
+import CompanyEl from './Company.astro';
+import ProjectEl from './Project.astro';
+import H3 from './typography/H3.astro';
+import { getCollection } from 'astro:content';
+
+const experiences = await getCollection('experience');
 ---
 
-<!-- <ol class="mb-3 grid gap-3 sm:grid-cols-2 2xl:grid-cols-3">
-  {
-    experiences.map((exp, i) => (
-      <li>
-        <CompanyEl company={exp.company} sequenceNumber={i + 1} />
-      </li>
-    ))
-  }
-</ol> -->
-<!-- {
-  experiences
-    .flatMap((exp) => exp.projects)
-    .map((project, i) => <ProjectEl project={project} sequenceNumber={i + 1} />)
-} -->
-{experiences.map((exp, i) => (
-  <div class:list={["mb-3", exp.breakAfter && "break-after-page"]}>
-    <CompanyEl company={exp.company} sequenceNumber={i + 1} />
+<div class="space-y-6">
+  {experiences.map((exp, i) => (
+    <div class:list={['mb-8', exp.data.breakAfter && 'break-after-page']}>
+      <CompanyEl company={exp.data.company} sequenceNumber={i + 1} />
 
-    <H3>Projects</H3>
-    {exp.projects.map((project, j) => (
-      <ProjectEl project={project} sequenceNumber={j + 1} />
-    ))}
-  </div>
-))}
+      <H3 class="print:hidden">Projects</H3>
+      {exp.data.projects.map((project, j) => (
+        <ProjectEl project={project} sequenceNumber={j + 1} />
+      ))}
+    </div>
+  ))}
+</div>

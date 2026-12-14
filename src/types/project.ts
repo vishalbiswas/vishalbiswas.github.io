@@ -1,4 +1,4 @@
-import type { Responsibility } from "./responsibility";
+import type { Responsibility } from './responsibility';
 
 export type Project = {
   clientName: string;
